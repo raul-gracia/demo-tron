@@ -1,0 +1,83 @@
+# Kamal 2.x deployment configuration
+# Documentation: https://kamal-deploy.org/docs/configuration
+
+# Service identifier - used as container name prefix
+service: demo-tron
+
+# Docker image name (pushed to configured registry)
+image: digitalchronos/demo-tron
+
+# Target servers for deployment
+# Uses Tailscale hostname for zero-trust deployment via mesh VPN
+servers:
+  web:
+    hosts:
+      - <%= ENV['SERVER_HOST'] || 'digitalchronos.tail837631.ts.net' %>
+    options:
+      memory: 256m
+
+# Docker registry configuration
+registry:
+  server: docker.io
+  username: digitalchronos
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# SSH configuration for server access
+ssh:
+  user: deploy
+
+# Kamal Proxy configuration for routing and SSL
+proxy:
+  # Domain for this application (host-based routing)
+  host: tron-demo.digitalchronos.app
+
+  # Application container port (Phoenix default)
+  app_port: 4000
+
+  # Enable automatic SSL via Let's Encrypt
+  ssl: true
+
+  # Health check configuration for zero-downtime deployments
+  healthcheck:
+    path: /up
+    interval: 3
+    timeout: 3
+
+  # Response timeout in seconds
+  response_timeout: 30
+
+# Environment variables
+env:
+  clear:
+    MIX_ENV: prod
+    PHX_SERVER: true
+    PORT: "4000"
+    PHX_HOST: tron-demo.digitalchronos.app
+
+# Docker builder configuration
+builder:
+  arch: amd64
+  context: .
+
+# Container logging configuration
+logging:
+  driver: json-file
+  options:
+    max-size: 50m
+    max-file: "3"
+
+# Retain last 3 containers for quick rollback
+retain_containers: 3
+
+# Minimum Kamal version required
+minimum_version: 2.0.0
+
+# Deployment timeout in seconds
+deploy_timeout: 120
+
+# Drain timeout for graceful shutdown
+drain_timeout: 30
+
+# Readiness delay before health checks start
+readiness_delay: 5

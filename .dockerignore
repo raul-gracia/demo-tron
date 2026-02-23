@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+.github
+
+# Dependencies
+deps
+_build
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation
+README.md
+*.md
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Kamal
+.kamal
+
+# Misc
+*.log
+erl_crash.dump
